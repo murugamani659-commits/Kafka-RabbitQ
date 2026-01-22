@@ -1,0 +1,30 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR...
+      - aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
+
+  build:
+    commands:
+      - echo Building Java projects...
+      - mvn clean install -DskipTests
+      - echo Building Docker images...
+      - docker build -t ecommerce/order-service ./order-service
+      - docker build -t ecommerce/inventory-service ./inventory-service
+      - docker build -t ecommerce/payment-service ./payment-service
+      - docker build -t ecommerce/notification-service ./notification-service
+
+  post_build:
+    commands:
+      - echo Tagging and Pushing...
+      - docker tag ecommerce/order-service:latest $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/ecommerce/order-service:latest
+      - docker tag ecommerce/inventory-service:latest $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/ecommerce/inventory-service:latest
+      - docker tag ecommerce/payment-service:latest $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/ecommerce/payment-service:latest
+      - docker tag ecommerce/notification-service:latest $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/ecommerce/notification-service:latest
+
+      - docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/ecommerce/order-service:latest
+      - docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/ecommerce/inventory-service:latest
+      - docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/ecommerce/payment-service:latest
+      - docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/ecommerce/notification-service:latest
