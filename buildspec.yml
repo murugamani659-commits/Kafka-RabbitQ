@@ -4,7 +4,7 @@ phases:
   pre_build:
     commands:
       - echo Logging in to Amazon ECR...
-      - aws ecr get-login-password --region ap-south-2 | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.ap-south-2.amazonaws.com
+      - aws ecr get-login-password --region ap-south-2 | docker login --username AWS --password-stdin 654023866684.dkr.ecr.ap-south-2.amazonaws.com
 
   build:
     commands:
@@ -19,12 +19,12 @@ phases:
   post_build:
     commands:
       - echo Tagging and Pushing...
-      - docker tag ecommerce/order-service:latest $AWS_ACCOUNT_ID.dkr.ecr.ap-south-2.amazonaws.com/ecommerce/order-service:latest
-      - docker tag ecommerce/inventory-service:latest $AWS_ACCOUNT_ID.dkr.ecr.ap-south-2.amazonaws.com/ecommerce/inventory-service:latest
-      - docker tag ecommerce/payment-service:latest $AWS_ACCOUNT_ID.dkr.ecr.ap-south-2.amazonaws.com/ecommerce/payment-service:latest
-      - docker tag ecommerce/notification-service:latest $AWS_ACCOUNT_ID.dkr.ecr.ap-south-2.amazonaws.com/ecommerce/notification-service:latest
+      - docker tag ecommerce/order-service:latest 654023866684.dkr.ecr.ap-south-2.amazonaws.com/ecommerce/order-service:latest
+      - docker tag ecommerce/inventory-service:latest 654023866684.dkr.ecr.ap-south-2.amazonaws.com/ecommerce/inventory-service:latest
+      - docker tag ecommerce/payment-service:latest 654023866684.dkr.ecr.ap-south-2.amazonaws.com/ecommerce/payment-service:latest
+      - docker tag ecommerce/notification-service:latest 654023866684.dkr.ecr.ap-south-2.amazonaws.com/ecommerce/notification-service:latest
 
-      - docker push $AWS_ACCOUNT_ID.dkr.ecr.ap-south-2.amazonaws.com/ecommerce/order-service:latest
-      - docker push $AWS_ACCOUNT_ID.dkr.ecr.ap-south-2.amazonaws.com/ecommerce/inventory-service:latest
-      - docker push $AWS_ACCOUNT_ID.dkr.ecr.ap-south-2.amazonaws.com/ecommerce/payment-service:latest
-      - docker push $AWS_ACCOUNT_ID.dkr.ecr.ap-south-2.amazonaws.com/ecommerce/notification-service:latest
+      - docker push 654023866684.dkr.ecr.ap-south-2.amazonaws.com/ecommerce/order-service:latest
+      - docker push 654023866684.dkr.ecr.ap-south-2.amazonaws.com/ecommerce/inventory-service:latest
+      - docker push 654023866684.dkr.ecr.ap-south-2.amazonaws.com/ecommerce/payment-service:latest
+      - docker push 654023866684.dkr.ecr.ap-south-2.amazonaws.com/ecommerce/notification-service:latest
