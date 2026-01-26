@@ -8,14 +8,31 @@ phases:
 
   build:
     commands:
-      - echo Building Java projects...
-      - mvn clean install -DskipTests
-      - echo Building Docker images...
+    
+    # --- ORDER SERVICE ---
+      - echo Building Order Service...
+      - cd Order && mvn clean package -DskipTests
       - docker build -t ecommerce/order-service ./order-service
+      - cd ..
+      
+    # --- Inventory SERVICE ---
+      - echo Building Inventory Service...
+      - cd Inventory && mvn clean package -DskipTests
       - docker build -t ecommerce/inventory-service ./inventory-service
+      - cd ..
+      
+    # --- Payement SERVICE ---
+      - echo Building Payment Service...
+      - cd PaymentService && mvn clean package -DskipTests
       - docker build -t ecommerce/payment-service ./payment-service
+      - cd ..
+      
+    # --- Notification SERVICE ---
+      - echo Building Notification Service...
+      - cd NotificationService && mvn clean package -DskipTests
       - docker build -t ecommerce/notification-service ./notification-service
-
+      - cd ..
+ 
   post_build:
     commands:
       - echo Tagging and Pushing...
